@@ -13,9 +13,19 @@ const NAV = [
     },
     { to: "/members", label: "Members", roles: ["admin", "staff", "trainer"] },
     { to: "/check-in", label: "Check-in", roles: ["admin", "staff"] },
+    {
+        to: "/attendance",
+        label: "Kehadiran",
+        roles: ["admin", "staff", "trainer"],
+    },
     { to: "/reports", label: "Laporan", roles: ["admin", "staff"] },
     { to: "/plans", label: "Plans", roles: ["admin"] },
     { to: "/users", label: "Users", roles: ["admin"] },
+    {
+        to: "/coaching",
+        label: "Coaching",
+        roles: ["admin", "staff", "trainer"],
+    },
 ];
 
 export default function AppLayout() {
@@ -32,7 +42,7 @@ export default function AppLayout() {
 
     return (
         <div className="flex min-h-screen flex-col bg-gray-50 md:flex-row">
-            <aside className="border-b border-gray-200 bg-white md:w-56 md:border-b-0 md:border-r">
+            <aside className="border-b border-gray-200 bg-white md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:self-start md:overflow-y-auto md:border-b-0 md:border-r">
                 <div className="px-4 py-4 text-lg font-bold text-indigo-600">
                     Gym Management
                 </div>
@@ -50,8 +60,8 @@ export default function AppLayout() {
             </aside>
 
             <div className="flex min-w-0 flex-1 flex-col">
-                <header className="flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
-                    <div className="text-sm text-gray-500">
+                <header className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 py-3">
+                    <div className="min-w-0 truncate text-sm text-gray-500">
                         <span className="font-medium text-gray-900">
                             {user.name}
                         </span>
@@ -74,7 +84,9 @@ export default function AppLayout() {
                 </header>
 
                 <main className="flex-1 p-4 md:p-6">
-                    <Outlet />
+                    <div className="mx-auto w-full max-w-7xl">
+                        <Outlet />
+                    </div>
                 </main>
             </div>
             {showPassword && (

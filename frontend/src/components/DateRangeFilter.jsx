@@ -3,6 +3,7 @@ import { daysAgo, startOfMonth, toISODate } from "../lib/date";
 const today = () => toISODate(new Date());
 
 const PRESETS = [
+    { label: "Hari ini", range: () => ({ from: today(), to: today() }) },
     {
         label: "7 hari",
         range: () => ({ from: toISODate(daysAgo(6)), to: today() }),

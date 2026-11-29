@@ -3,8 +3,14 @@ import FormField from "./FormField";
 import Modal from "./Modal";
 import api, { getErrorMessage, getFieldErrors } from "../lib/api";
 
-const EMPTY = { name: "", phone: "", email: "", birth_date: "", address: "" };
-
+const EMPTY = {
+    name: "",
+    phone: "",
+    email: "",
+    birth_date: "",
+    gender: "",
+    address: "",
+};
 export default function MemberFormModal({ member, onClose, onSaved }) {
     const isEdit = Boolean(member);
 
@@ -15,6 +21,7 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
                   phone: member.phone ?? "",
                   email: member.email ?? "",
                   birth_date: member.birth_date ?? "",
+                  gender: member.gender ?? "",
                   address: member.address ?? "",
               }
             : EMPTY,
@@ -87,6 +94,18 @@ export default function MemberFormModal({ member, onClose, onSaved }) {
                     onChange={onChange}
                     error={fieldErrors.birth_date}
                 />
+                <FormField
+                    label="Jenis kelamin"
+                    name="gender"
+                    as="select"
+                    value={form.gender}
+                    onChange={onChange}
+                    error={fieldErrors.gender}>
+                    <option value="">Tidak diisi</option>
+                    <option value="male">Laki-laki</option>
+                    <option value="female">Perempuan</option>
+                </FormField>
+
                 <FormField
                     label="Alamat"
                     name="address"

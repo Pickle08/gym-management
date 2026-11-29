@@ -30,7 +30,7 @@ export default function Dashboard() {
             .catch((err) => setError(getErrorMessage(err)));
     }, [canSeeSummary]);
 
-    if (!canSeeSummary) return <Navigate to="/members" replace />;
+    if (!canSeeSummary) return <Navigate to="/coaching" replace />;
 
     if (error)
         return (

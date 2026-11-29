@@ -4,6 +4,10 @@ const MAP = {
     expired: ["Expired", "bg-gray-100 text-gray-600"],
     pending_payment: ["Menunggu bayar", "bg-amber-50 text-amber-700"],
     cancelled: ["Dibatalkan", "bg-red-50 text-red-700"],
+    pending: ["Menunggu respons", "bg-amber-50 text-amber-700"],
+    accepted: ["Diterima", "bg-green-50 text-green-700"],
+    rejected: ["Ditolak", "bg-red-50 text-red-700"],
+    completed: ["Selesai", "bg-blue-50 text-blue-700"],
 };
 
 export default function StatusBadge({ state }) {

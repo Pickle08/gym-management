@@ -9,6 +9,9 @@ import StatusBadge from "../components/StatusBadge";
 import { useAuth } from "../context/AuthContext";
 import api, { getErrorMessage } from "../lib/api";
 import { formatDate, formatRupiah } from "../lib/format";
+import CoachingRequestFormModal from "../components/CoachingRequestFormModal";
+import useApiData from "../hooks/useApiData";
+import { GENDERS, goalLabel } from "../lib/coaching";
 
 const METHOD_LABEL = { cash: "Tunai", transfer: "Transfer", qris: "QRIS" };
 
@@ -27,6 +30,15 @@ export default function MemberDetail() {
     const [notice, setNotice] = useState(null);
     const [modal, setModal] = useState(null); // { type: 'edit'|'qr'|'add'|'pay'|'cancel', membership? }
     const [busy, setBusy] = useState(false);
+    const coaching = useApiData(
+        "/coaching-requests",
+        { member_id: id, per_page: 5 },
+        canWrite,
+    );
+    const coachingItems = coaching.data?.items ?? [];
+    const hasPendingCoaching = coachingItems.some(
+        (r) => r.status === "pending",
+    );
 
     useEffect(() => {
         const controller = new AbortController();
@@ -113,7 +125,8 @@ export default function MemberDetail() {
 
     const hasPending = memberships.some((m) => m.state === "pending_payment");
     const current = member.current_membership;
-    const linkBtn = "text-sm font-medium text-indigo-600 hover:underline";
+    const linkBtn =
+        "px-1 py-1.5 text-sm font-medium text-indigo-600 hover:underline";
 
     return (
         <div className="space-y-4">
@@ -201,6 +214,12 @@ export default function MemberDetail() {
                         </dd>
                     </div>
                     <div>
+                        <dt className="text-gray-500">Jenis kelamin</dt>
+                        <dd className="text-gray-900">
+                            {GENDERS[member.gender] ?? "-"}
+                        </dd>
+                    </div>
+                    <div>
                         <dt className="text-gray-500">Alamat</dt>
                         <dd className="text-gray-900">
                             {member.address || "-"}
@@ -228,6 +247,65 @@ export default function MemberDetail() {
                             + {activeUntil ? "Perpanjang" : "Tambah"} Membership
                         </button>
                     </div>
+
+                    {canWrite && (
+                        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-5 py-3">
+                                <h2 className="text-base font-semibold text-gray-900">
+                                    Coaching
+                                </h2>
+                                <button
+                                    onClick={() =>
+                                        setModal({ type: "coaching" })
+                                    }
+                                    disabled={hasPendingCoaching}
+                                    title={
+                                        hasPendingCoaching
+                                            ? "Masih ada pengajuan yang menunggu respons"
+                                            : undefined
+                                    }
+                                    className="rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50">
+                                    + Ajukan Coaching
+                                </button>
+                            </div>
+
+                            {coachingItems.length === 0 ? (
+                                <div className="px-5 py-8 text-center text-sm text-gray-500">
+                                    {coaching.loading
+                                        ? "Memuat..."
+                                        : "Belum ada pengajuan coaching."}
+                                </div>
+                            ) : (
+                                <ul className="divide-y divide-gray-100">
+                                    {coachingItems.map((r) => (
+                                        <li
+                                            key={r.id}
+                                            className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+                                            <div>
+                                                <span className="font-medium text-gray-900">
+                                                    {goalLabel(r.goal_type)}
+                                                </span>
+                                                <span className="text-gray-500">
+                                                    {" "}
+                                                    · {r.trainer?.name}
+                                                </span>
+                                            </div>
+                                            <div className="flex items-center gap-3">
+                                                <StatusBadge state={r.status} />
+                                                {r.program_id && (
+                                                    <Link
+                                                        to={`/coaching/programs/${r.program_id}`}
+                                                        className="font-medium text-indigo-600 hover:underline">
+                                                        Buka program
+                                                    </Link>
+                                                )}
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                    )}
 
                     {hasPending && (
                         <div className="border-b border-amber-100 bg-amber-50 px-5 py-2 text-sm text-amber-700">
@@ -340,7 +418,7 @@ export default function MemberDetail() {
                                                                 Bayar
                                                             </button>
                                                             <button
-                                                                className="text-sm font-medium text-red-600 hover:underline"
+                                                                className="px-1 py-1.5 text-sm font-medium text-red-600 hover:underline"
                                                                 onClick={() =>
                                                                     setModal({
                                                                         type: "cancel",
@@ -406,6 +484,22 @@ export default function MemberDetail() {
                     </span>{" "}
                     yang belum dibayar akan dibatalkan.
                 </ConfirmModal>
+            )}
+
+            {modal?.type === "coaching" && (
+                <CoachingRequestFormModal
+                    member={{
+                        id: member.id,
+                        name: member.name,
+                        member_code: member.member_code,
+                    }}
+                    onClose={() => setModal(null)}
+                    onSaved={(message) => {
+                        setModal(null);
+                        setNotice({ type: "success", text: message });
+                        coaching.reload();
+                    }}
+                />
             )}
         </div>
     );

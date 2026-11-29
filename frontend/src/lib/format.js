@@ -51,3 +51,7 @@ export function formatPeriod(period, group = "day") {
         month: "short",
     }).format(new Date(y, m - 1, d));
 }
+
+const num = new Intl.NumberFormat("id-ID");
+
+export const formatNumber = (n) => num.format(n ?? 0);

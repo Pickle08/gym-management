@@ -52,7 +52,7 @@ export default function Plans() {
     };
 
     const linkBtn =
-        "text-sm font-medium text-indigo-600 hover:underline disabled:opacity-50";
+        "px-1 py-1.5 text-sm font-medium text-indigo-600 hover:underline";
 
     return (
         <div className="space-y-4">
@@ -137,7 +137,7 @@ export default function Plans() {
                                                     : "Aktifkan"}
                                             </button>
                                             <button
-                                                className="text-sm font-medium text-red-600 hover:underline"
+                                                className="px-1 py-1.5 text-sm font-medium text-red-600 hover:underline"
                                                 onClick={() =>
                                                     setDeleteTarget(p)
                                                 }>

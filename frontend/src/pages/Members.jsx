@@ -97,7 +97,8 @@ export default function Members() {
     };
 
     const hasFilter = Boolean(debouncedQ || membership);
-    const linkBtn = "text-sm font-medium text-indigo-600 hover:underline";
+    const linkBtn =
+        "px-1 py-1.5 text-sm font-medium text-indigo-600 hover:underline";
 
     return (
         <div className="space-y-4">
@@ -229,7 +230,7 @@ export default function Members() {
                                             )}
                                             {isAdmin && (
                                                 <button
-                                                    className="text-sm font-medium text-red-600 hover:underline"
+                                                    className="px-1 py-1.5 text-sm font-medium text-red-600 hover:underline"
                                                     onClick={() =>
                                                         setDeleteTarget(m)
                                                     }>
