@@ -8,10 +8,12 @@ use App\Models\User;
 use App\Services\CoachingService;
 use Illuminate\Database\Seeder;
 use App\Services\ProgressService;
+use App\Models\PtSession;
+use App\Services\SessionService;
 
 class CoachingDemoSeeder extends Seeder
 {
-    public function run(CoachingService $coaching, ProgressService $progress): void
+    public function run(CoachingService $coaching, ProgressService $progress, SessionService $sessions): void
     {
         $staff = User::where('email', 'staff@gym.test')->firstOrFail();
         $t1 = User::where('email', 'trainer@gym.test')->firstOrFail();
@@ -40,7 +42,8 @@ class CoachingDemoSeeder extends Seeder
                 'ago' => 6,
                 'rate' => -0.5,
                 'bf' => 24.0,
-                'bf_rate' => -0.3
+                'bf_rate' => -0.3,
+                'slot' => ['mon', '07:00', '08:00']
             ],
             [
                 'trainer' => $t1,
@@ -57,7 +60,8 @@ class CoachingDemoSeeder extends Seeder
                 'ago' => 4,
                 'rate' => 0.4,
                 'bf' => 14.0,
-                'bf_rate' => 0.1
+                'bf_rate' => 0.1,
+                'slot' => ['tue', '18:00', '19:00']
             ],
             [
                 'trainer' => $t2,
@@ -74,7 +78,8 @@ class CoachingDemoSeeder extends Seeder
                 'ago' => 3,
                 'rate' => -0.2,
                 'bf' => 26.0,
-                'bf_rate' => -0.4
+                'bf_rate' => -0.4,
+                'slot' => ['wed', '17:00', '18:00']
             ],
             [
                 'trainer' => $t1,
@@ -115,7 +120,8 @@ class CoachingDemoSeeder extends Seeder
                 'ago' => 5,
                 'rate' => 0.5,
                 'bf' => null,
-                'bf_rate' => 0
+                'bf_rate' => 0,
+                'slot' => ['fri', '08:00', '09:00']
             ],
         ];
 
@@ -170,6 +176,34 @@ class CoachingDemoSeeder extends Seeder
                     'body_fat_pct' => $s['bf'] !== null ? round($s['bf'] + $s['bf_rate'] * $w, 1) : null,
                     'notes' => $w === 0 ? 'Pengukuran awal' : null,
                 ], $s['trainer']);
+            }
+
+            // jadwal PT mingguan di hari/jam tetap (maks 8 minggu), lalu tandai kehadiran yang sudah lewat
+            [$day, $from, $to] = $s['slot'];
+            $dow = ['sun' => 0, 'mon' => 1, 'tue' => 2, 'wed' => 3, 'thu' => 4, 'fri' => 5, 'sat' => 6][$day];
+
+            $first = $program->start_date->copy();
+            while ($first->dayOfWeek !== $dow) {
+                $first->addDay();
+            }
+
+            $weeks = 0;
+            for ($d = $first->copy(); $d->lte($program->end_date) && $weeks < 8; $d->addWeek()) {
+                $weeks++;
+            }
+
+            if ($weeks > 0) {
+                $sessions->create($program, [
+                    'date' => $first->toDateString(),
+                    'start_time' => $from,
+                    'end_time' => $to,
+                    'workout_split' => ['Push', 'Pull', 'Legs'][mt_rand(0, 2)],
+                    'repeat_weeks' => $weeks,
+                ], $s['trainer']);
+            }
+
+            foreach (PtSession::where('training_program_id', $program->id)->where('starts_at', '<=', now())->get() as $session) {
+                $sessions->markAttendance($session, mt_rand(1, 100) <= 85 ? 'attended' : 'no_show');
             }
 
             if (!empty($s['close'])) {

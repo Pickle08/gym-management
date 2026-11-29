@@ -10,6 +10,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use App\Models\PtSession;
 
 class CoachingService
 {
@@ -135,15 +136,23 @@ class CoachingService
 
     public function closeProgram(TrainingProgram $program, string $status): TrainingProgram
     {
-        // update bersyarat = atomic, dua klik bersamaan nggak bisa dua-duanya sukses
-        $affected = TrainingProgram::whereKey($program->id)
-            ->where('status', TrainingProgram::STATUS_ACTIVE)
-            ->update(['status' => $status]);
+        return DB::transaction(function () use ($program, $status) {
+            // update bersyarat = atomic, dua klik bersamaan nggak bisa dua-duanya sukses
+            $affected = TrainingProgram::whereKey($program->id)
+                ->where('status', TrainingProgram::STATUS_ACTIVE)
+                ->update(['status' => $status]);
 
-        if (!$affected) {
-            throw new BusinessRuleException('Program sudah selesai atau dibatalkan.');
-        }
+            if (!$affected) {
+                throw new BusinessRuleException('Program sudah selesai atau dibatalkan.');
+            }
 
-        return $program->refresh();
+            // slot trainer dibebaskan: sesi terjadwal yang belum berlangsung ikut dibatalkan
+            PtSession::where('training_program_id', $program->id)
+                ->where('status', PtSession::STATUS_SCHEDULED)
+                ->where('starts_at', '>', now())
+                ->update(['status' => PtSession::STATUS_CANCELLED]);
+
+            return $program->refresh();
+        });
     }
 }

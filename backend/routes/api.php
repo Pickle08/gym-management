@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CoachingRequestController;
 use App\Http\Controllers\Api\ProgramController;
 use App\Http\Controllers\Api\ProgressLogController;
+use App\Http\Controllers\Api\PtSessionController;
 
 // Public
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
@@ -36,6 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('coaching-requests/{id}', [CoachingRequestController::class, 'show'])->whereNumber('id');
         Route::get('programs', [ProgramController::class, 'index']);
         Route::get('programs/{id}', [ProgramController::class, 'show'])->whereNumber('id');
+        Route::get('pt-sessions', [PtSessionController::class, 'index']);
     });
 
     // admin, staff
@@ -92,5 +94,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('programs/{id}/logs', [ProgressLogController::class, 'store'])->whereNumber('id');
         Route::put('progress-logs/{id}', [ProgressLogController::class, 'update'])->whereNumber('id');
         Route::delete('progress-logs/{id}', [ProgressLogController::class, 'destroy'])->whereNumber('id');
+
+        Route::post('programs/{id}/sessions', [PtSessionController::class, 'store'])->whereNumber('id');
+        Route::put('pt-sessions/{id}', [PtSessionController::class, 'update'])->whereNumber('id');
+        Route::patch('pt-sessions/{id}/attendance', [PtSessionController::class, 'attendance'])->whereNumber('id');
+        Route::post('pt-sessions/{id}/cancel', [PtSessionController::class, 'cancel'])->whereNumber('id');
     });
 });

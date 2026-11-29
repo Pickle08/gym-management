@@ -94,4 +94,9 @@ class TrainingProgram extends Model
     {
         return $this->hasMany(ProgressLog::class);
     }
+
+    public function ptSessions(): HasMany
+    {
+        return $this->hasMany(PtSession::class);
+    }
 }
