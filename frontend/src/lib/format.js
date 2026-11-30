@@ -55,3 +55,13 @@ export function formatPeriod(period, group = "day") {
 const num = new Intl.NumberFormat("id-ID");
 
 export const formatNumber = (n) => num.format(n ?? 0);
+
+export function formatDayHeading(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+
+    return new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+    }).format(new Date(y, m - 1, d));
+}

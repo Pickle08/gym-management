@@ -8,6 +8,9 @@ const MAP = {
     accepted: ["Diterima", "bg-green-50 text-green-700"],
     rejected: ["Ditolak", "bg-red-50 text-red-700"],
     completed: ["Selesai", "bg-blue-50 text-blue-700"],
+    scheduled: ["Terjadwal", "bg-blue-50 text-blue-700"],
+    attended: ["Hadir", "bg-green-50 text-green-700"],
+    no_show: ["Tidak hadir", "bg-red-50 text-red-700"],
 };
 
 export default function StatusBadge({ state }) {

@@ -15,3 +15,17 @@ export function startOfMonth() {
     d.setDate(1);
     return d;
 }
+
+// Minggu dimulai Senin
+export function startOfWeek(d = new Date()) {
+    const x = new Date(d);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    x.setHours(0, 0, 0, 0);
+    return x;
+}
+
+export function addDays(d, n) {
+    const x = new Date(d);
+    x.setDate(x.getDate() + n);
+    return x;
+}

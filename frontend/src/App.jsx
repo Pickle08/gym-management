@@ -13,6 +13,7 @@ import Users from "./pages/Users";
 import Attendance from "./pages/Attendance";
 import Coaching from "./pages/Coaching";
 import ProgramDetail from "./pages/ProgramDetail";
+import Schedule from "./pages/Schedule";
 
 export default function App() {
     return (
@@ -43,6 +44,7 @@ export default function App() {
 
             <Route path="coaching" element={<Coaching />} />
             <Route path="coaching/programs/:id" element={<ProgramDetail />} />
+            <Route path="schedule" element={<Schedule />} />
         </Routes>
     );
 }

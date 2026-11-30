@@ -26,6 +26,7 @@ const NAV = [
         label: "Coaching",
         roles: ["admin", "staff", "trainer"],
     },
+    { to: "/schedule", label: "Jadwal", roles: ["admin", "staff", "trainer"] },
 ];
 
 export default function AppLayout() {
