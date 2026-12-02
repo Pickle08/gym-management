@@ -9,6 +9,9 @@ import { useAuth } from "../context/AuthContext";
 import useApiData from "../hooks/useApiData";
 import { goalLabel } from "../lib/coaching";
 import { formatDate, formatNumber } from "../lib/format";
+import { Dumbbell, Target } from "lucide-react";
+import ListState from "../components/ListState";
+import PageHeader from "../components/PageHeader";
 
 const PER_PAGE = 10;
 
@@ -265,6 +268,30 @@ function ProgramsTab() {
                     </table>
                 </div>
 
+                <ListState
+                    loading={list.loading && !list.data}
+                    empty={!list.loading && !list.error && items.length === 0}
+                    icon={Target}
+                    title={
+                        status === "pending"
+                            ? "Tidak ada pengajuan yang menunggu"
+                            : "Belum ada pengajuan"
+                    }
+                    cols={4}
+                />
+
+                <ListState
+                    loading={list.loading && !list.data}
+                    empty={!list.loading && !list.error && items.length === 0}
+                    icon={Dumbbell}
+                    title={
+                        currentOnly
+                            ? "Belum ada program berjalan"
+                            : "Belum ada program"
+                    }
+                    cols={5}
+                />
+
                 {list.loading && !list.data && (
                     <div className="px-4 py-10 text-center text-sm text-gray-500">
                         Memuat...
@@ -289,7 +316,10 @@ export default function Coaching() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-xl font-semibold text-gray-900">Coaching</h1>
+            <PageHeader
+                title="Coaching"
+                subtitle="Pengajuan, program, dan rencana nutrisi member."
+            />
 
             <div className="flex w-fit gap-1 rounded-lg bg-gray-100 p-1">
                 {[

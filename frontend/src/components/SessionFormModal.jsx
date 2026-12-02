@@ -6,6 +6,7 @@ import { toISODate } from "../lib/date";
 
 export default function SessionFormModal({
     session,
+    programId,
     programs = [],
     showTrainer = false,
     onClose,
@@ -14,7 +15,7 @@ export default function SessionFormModal({
     const isEdit = Boolean(session);
 
     const [form, setForm] = useState({
-        program_id: "",
+        program_id: programId ?? "",
         date: session?.date ?? toISODate(new Date()),
         start_time: session?.start_time ?? "",
         end_time: session?.end_time ?? "",

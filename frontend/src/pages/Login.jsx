@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getErrorMessage, getFieldErrors } from "../lib/api";
+import { Dumbbell } from "lucide-react";
 
 export default function Login() {
     const { user, login } = useAuth();
@@ -38,13 +39,18 @@ export default function Login() {
             <form
                 onSubmit={onSubmit}
                 className="w-full max-w-sm space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                <div>
-                    <h1 className="text-xl font-bold text-gray-900">
-                        Gym Management
-                    </h1>
-                    <p className="text-sm text-gray-500">
-                        Masuk untuk melanjutkan
-                    </p>
+                <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white">
+                        <Dumbbell size={20} />
+                    </span>
+                    <div>
+                        <h1 className="text-lg font-bold leading-tight text-gray-900">
+                            Gym Management
+                        </h1>
+                        <p className="text-sm text-gray-500">
+                            Masuk untuk melanjutkan
+                        </p>
+                    </div>
                 </div>
 
                 {error && (

@@ -5,6 +5,9 @@ import PlanFormModal from "../components/PlanFormModal";
 import useApiData from "../hooks/useApiData";
 import api, { getErrorMessage } from "../lib/api";
 import { formatRupiah } from "../lib/format";
+import { Tags } from "lucide-react";
+import ListState from "../components/ListState";
+import PageHeader from "../components/PageHeader";
 
 export default function Plans() {
     const plans = useApiData("/plans", {});
@@ -56,16 +59,15 @@ export default function Plans() {
 
     return (
         <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-semibold text-gray-900">
-                    Membership Plans
-                </h1>
+            <PageHeader
+                title="Membership Plans"
+                subtitle="Atur paket membership dan harganya.">
                 <button
                     onClick={() => setForm({ open: true, plan: null })}
                     className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
                     + Tambah Plan
                 </button>
-            </div>
+            </PageHeader>
 
             <Notice notice={notice} onClose={() => setNotice(null)} />
 
@@ -150,6 +152,15 @@ export default function Plans() {
                         </tbody>
                     </table>
                 </div>
+
+                <ListState
+                    loading={plans.loading && !plans.data}
+                    empty={!plans.loading && !plans.error && items.length === 0}
+                    icon={Tags}
+                    title="Belum ada plan"
+                    cols={5}>
+                    Tambahkan plan pertama lewat tombol di kanan atas.
+                </ListState>
 
                 {plans.loading && !plans.data && (
                     <div className="px-4 py-10 text-center text-sm text-gray-500">

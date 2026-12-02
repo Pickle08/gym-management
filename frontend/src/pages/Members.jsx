@@ -8,6 +8,11 @@ import useDebounce from "../hooks/useDebounce";
 import api, { getErrorMessage } from "../lib/api";
 import { formatDate } from "../lib/format";
 import { Link } from "react-router-dom";
+import { Users } from "lucide-react";
+import EmptyState from "../components/EmptyState";
+import Notice from "../components/Notice";
+import PageHeader from "../components/PageHeader";
+import { TableSkeleton } from "../components/Skeleton";
 
 const PER_PAGE = 10;
 
@@ -102,8 +107,9 @@ export default function Members() {
 
     return (
         <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-semibold text-gray-900">Members</h1>
+            <PageHeader
+                title="Members"
+                subtitle="Kelola data member dan membership.">
                 {canWrite && (
                     <button
                         onClick={() =>
@@ -113,24 +119,9 @@ export default function Members() {
                         + Tambah Member
                     </button>
                 )}
-            </div>
+            </PageHeader>
 
-            {notice && (
-                <div
-                    className={`flex items-start justify-between rounded-md px-3 py-2 text-sm ${
-                        notice.type === "success"
-                            ? "bg-green-50 text-green-700"
-                            : "bg-red-50 text-red-700"
-                    }`}>
-                    <span>{notice.text}</span>
-                    <button
-                        onClick={() => setNotice(null)}
-                        aria-label="Tutup"
-                        className="ml-3">
-                        ✕
-                    </button>
-                </div>
-            )}
+            <Notice notice={notice} onClose={() => setNotice(null)} />
 
             <div className="flex flex-col gap-2 sm:flex-row">
                 <input
@@ -246,17 +237,19 @@ export default function Members() {
                 </div>
 
                 {list.loading && list.items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Memuat...
-                    </div>
+                    <TableSkeleton cols={4} />
                 )}
 
                 {!list.loading && !list.error && list.items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
+                    <EmptyState
+                        icon={Users}
+                        title={
+                            hasFilter ? "Tidak ada hasil" : "Belum ada member"
+                        }>
                         {hasFilter
-                            ? "Tidak ada member yang cocok dengan pencarian."
-                            : "Belum ada member."}
-                    </div>
+                            ? "Coba ubah kata kunci atau filter."
+                            : "Tambahkan member pertama lewat tombol di kanan atas."}
+                    </EmptyState>
                 )}
 
                 <Pagination meta={list.meta} onPage={setPage} />

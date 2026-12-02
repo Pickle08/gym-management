@@ -6,6 +6,9 @@ import Pagination from "../components/Pagination";
 import useApiData from "../hooks/useApiData";
 import { toISODate } from "../lib/date";
 import { formatDate, formatTime } from "../lib/format";
+import { ClipboardCheck } from "lucide-react";
+import ListState from "../components/ListState";
+import PageHeader from "../components/PageHeader";
 
 const PER_PAGE = 20;
 
@@ -45,11 +48,15 @@ export default function Attendance() {
                 <h1 className="text-xl font-semibold text-gray-900">
                     Kehadiran
                 </h1>
-                {meta && (
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
-                        {meta.total} check-in
-                    </span>
-                )}
+                <PageHeader
+                    title="Kehadiran"
+                    subtitle="Riwayat check-in member.">
+                    {meta && (
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+                            {meta.total} check-in
+                        </span>
+                    )}
+                </PageHeader>
             </div>
 
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -111,6 +118,18 @@ export default function Attendance() {
                         </tbody>
                     </table>
                 </div>
+
+                <ListState
+                    loading={att.loading && !att.data}
+                    empty={!att.loading && !att.error && items.length === 0}
+                    icon={ClipboardCheck}
+                    title={
+                        hasFilter
+                            ? "Tidak ada check-in pada filter ini"
+                            : "Belum ada check-in hari ini"
+                    }
+                    cols={5}
+                />
 
                 {att.loading && !att.data && (
                     <div className="px-4 py-10 text-center text-sm text-gray-500">

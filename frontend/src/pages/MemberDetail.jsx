@@ -12,6 +12,7 @@ import { formatDate, formatRupiah } from "../lib/format";
 import CoachingRequestFormModal from "../components/CoachingRequestFormModal";
 import useApiData from "../hooks/useApiData";
 import { GENDERS, goalLabel } from "../lib/coaching";
+import { Skeleton } from "../components/Skeleton";
 
 const METHOD_LABEL = { cash: "Tunai", transfer: "Transfer", qris: "QRIS" };
 
@@ -99,7 +100,10 @@ export default function MemberDetail() {
     const { member, memberships, loading, error } = state;
 
     if (!member && loading)
-        return <div className="text-sm text-gray-500">Memuat...</div>;
+        <div className="space-y-4">
+            <Skeleton className="h-28 w-full rounded-xl" />
+            <Skeleton className="h-48 w-full rounded-xl" />
+        </div>;
 
     if (!member) {
         return (

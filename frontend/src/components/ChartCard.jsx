@@ -1,3 +1,5 @@
+import { Skeleton } from "./Skeleton";
+
 export default function ChartCard({
     title,
     right,
@@ -27,9 +29,7 @@ export default function ChartCard({
                     </div>
                 )}
 
-                {!children && loading && (
-                    <div className="text-sm text-gray-500">Memuat...</div>
-                )}
+                {!children && loading && <Skeleton className="h-48 w-full" />}
 
                 {children && (
                     <div className={loading ? "opacity-50" : ""}>

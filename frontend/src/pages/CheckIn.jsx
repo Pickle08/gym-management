@@ -3,6 +3,9 @@ import QrScanner from "../components/QrScanner";
 import useDebounce from "../hooks/useDebounce";
 import api, { getErrorMessage, getFieldErrors } from "../lib/api";
 import { formatDate, formatTime } from "../lib/format";
+import { ClipboardCheck } from "lucide-react";
+import ListState from "../components/ListState";
+import PageHeader from "../components/PageHeader";
 
 const MODES = [
     { key: "code", label: "Scanner / Kode" },
@@ -233,7 +236,10 @@ export default function CheckIn() {
 
     return (
         <div className="space-y-4">
-            <h1 className="text-xl font-semibold text-gray-900">Check-in</h1>
+            <PageHeader
+                title="Check-in"
+                subtitle="Scan QR, ketik kode, atau cari member."
+            />
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <div className="space-y-4">
@@ -314,13 +320,17 @@ export default function CheckIn() {
                         </div>
                     )}
 
-                    {!today.error && today.items.length === 0 && (
-                        <div className="px-4 py-10 text-center text-sm text-gray-500">
-                            {today.loading
-                                ? "Memuat..."
-                                : "Belum ada check-in hari ini."}
-                        </div>
-                    )}
+                    <ListState
+                        loading={today.loading}
+                        empty={
+                            !today.loading &&
+                            !today.error &&
+                            today.items.length === 0
+                        }
+                        icon={ClipboardCheck}
+                        title="Belum ada check-in hari ini"
+                        cols={3}
+                    />
 
                     {today.items.length > 0 && (
                         <div className="max-h-[28rem] overflow-y-auto">

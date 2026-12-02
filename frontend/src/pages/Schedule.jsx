@@ -9,6 +9,7 @@ import useApiData from "../hooks/useApiData";
 import api, { getErrorMessage } from "../lib/api";
 import { addDays, startOfWeek, toISODate } from "../lib/date";
 import { formatDate, formatDayHeading } from "../lib/format";
+import PageHeader from "../components/PageHeader";
 
 const selectCls =
     "rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500";
@@ -87,13 +88,19 @@ export default function Schedule() {
                 <h1 className="text-xl font-semibold text-gray-900">
                     Jadwal Sesi PT
                 </h1>
-                {canWrite && (
-                    <button
-                        onClick={() => setForm({ open: true, session: null })}
-                        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-                        + Jadwalkan Sesi
-                    </button>
-                )}
+                <PageHeader
+                    title="Jadwal Sesi PT"
+                    subtitle="Jadwal mingguan sesi personal training.">
+                    {canWrite && (
+                        <button
+                            onClick={() =>
+                                setForm({ open: true, session: null })
+                            }
+                            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                            + Jadwalkan Sesi
+                        </button>
+                    )}
+                </PageHeader>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

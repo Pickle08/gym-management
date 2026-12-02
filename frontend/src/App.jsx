@@ -6,13 +6,17 @@ import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Members from "./pages/Members";
 import MemberDetail from "./pages/MemberDetail";
-import CheckIn from "./pages/CheckIn";
-import Reports from "./pages/Reports";
+
+import { lazy } from "react";
+
+const CheckIn = lazy(() => import("./pages/CheckIn"));
+const Reports = lazy(() => import("./pages/Reports"));
+const ProgramDetail = lazy(() => import("./pages/ProgramDetail"));
+
 import Plans from "./pages/Plans";
 import Users from "./pages/Users";
 import Attendance from "./pages/Attendance";
 import Coaching from "./pages/Coaching";
-import ProgramDetail from "./pages/ProgramDetail";
 import Schedule from "./pages/Schedule";
 
 export default function App() {

@@ -16,6 +16,7 @@ import { useAuth } from "../context/AuthContext";
 import useApiData from "../hooks/useApiData";
 import { startOfMonth, toISODate } from "../lib/date";
 import { formatCompact, formatPeriod, formatRupiah } from "../lib/format";
+import PageHeader from "../components/PageHeader";
 
 const INDIGO = "#4f46e5";
 const METHOD_LABEL = { cash: "Tunai", transfer: "Transfer", qris: "QRIS" };
@@ -79,10 +80,11 @@ export default function Reports() {
 
     return (
         <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h1 className="text-xl font-semibold text-gray-900">Laporan</h1>
+            <PageHeader
+                title="Laporan"
+                subtitle="Revenue dan kehadiran pada rentang tanggal.">
                 <DateRangeFilter value={range} onChange={setRange} />
-            </div>
+            </PageHeader>
 
             {isAdmin && (
                 <ChartCard

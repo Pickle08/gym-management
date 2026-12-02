@@ -7,6 +7,9 @@ import { useAuth } from "../context/AuthContext";
 import useApiData from "../hooks/useApiData";
 import useDebounce from "../hooks/useDebounce";
 import api, { getErrorMessage } from "../lib/api";
+import { ShieldCheck } from "lucide-react";
+import ListState from "../components/ListState";
+import PageHeader from "../components/PageHeader";
 
 const PER_PAGE = 10;
 
@@ -70,12 +73,15 @@ export default function Users() {
     return (
         <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-semibold text-gray-900">Users</h1>
-                <button
-                    onClick={() => setForm({ open: true, user: null })}
-                    className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-                    + Tambah User
-                </button>
+                <PageHeader
+                    title="Users"
+                    subtitle="Kelola akun admin, staff, dan trainer.">
+                    <button
+                        onClick={() => setForm({ open: true, user: null })}
+                        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                        + Tambah User
+                    </button>
+                </PageHeader>
             </div>
 
             <Notice notice={notice} onClose={() => setNotice(null)} />
@@ -208,6 +214,17 @@ export default function Users() {
                         </tbody>
                     </table>
                 </div>
+
+                <ListState
+                    loading={users.loading && !users.data}
+                    empty={!users.loading && !users.error && items.length === 0}
+                    icon={ShieldCheck}
+                    title={hasFilter ? "Tidak ada hasil" : "Belum ada user"}
+                    cols={4}>
+                    {hasFilter
+                        ? "Coba ubah kata kunci atau filter."
+                        : "Tambahkan user lewat tombol di kanan atas."}
+                </ListState>
 
                 {users.loading && !users.data && (
                     <div className="px-4 py-10 text-center text-sm text-gray-500">

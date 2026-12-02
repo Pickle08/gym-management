@@ -11,6 +11,8 @@ import useApiData from "../hooks/useApiData";
 import api, { getErrorMessage, getFieldErrors } from "../lib/api";
 import { formatDate, formatNumber } from "../lib/format";
 import ProgressSection from "../components/ProgressSection";
+import SessionsSection from "../components/SessionsSection";
+import { Skeleton } from "../components/Skeleton";
 
 const EMPTY = {
     daily_calories: "",
@@ -64,7 +66,10 @@ export default function ProgramDetail() {
                 </div>
             );
         }
-        return <div className="text-sm text-gray-500">Memuat...</div>;
+        <div className="space-y-4">
+            <Skeleton className="h-28 w-full rounded-xl" />
+            <Skeleton className="h-48 w-full rounded-xl" />
+        </div>;
     }
 
     const n = p.nutrition;
@@ -329,6 +334,7 @@ export default function ProgramDetail() {
             </div>
 
             {isRole && <ProgressSection program={p} canWrite={canManage} />}
+            <SessionsSection program={p} canWrite={canManage} />
 
             {closing && (
                 <ConfirmModal
