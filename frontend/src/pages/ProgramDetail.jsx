@@ -66,10 +66,12 @@ export default function ProgramDetail() {
                 </div>
             );
         }
-        <div className="space-y-4">
-            <Skeleton className="h-28 w-full rounded-xl" />
-            <Skeleton className="h-48 w-full rounded-xl" />
-        </div>;
+        return (
+            <div className="space-y-4">
+                <Skeleton className="h-28 w-full rounded-xl" />
+                <Skeleton className="h-48 w-full rounded-xl" />
+            </div>
+        );
     }
 
     const n = p.nutrition;

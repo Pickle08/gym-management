@@ -30,6 +30,12 @@ export default function App() {
                     <Route path="members" element={<Members />} />
                     <Route path="members/:id" element={<MemberDetail />} />
                     <Route path="attendance" element={<Attendance />} />
+                    <Route path="coaching" element={<Coaching />} />
+                    <Route
+                        path="coaching/programs/:id"
+                        element={<ProgramDetail />}
+                    />
+                    <Route path="schedule" element={<Schedule />} />
 
                     <Route
                         element={<ProtectedRoute roles={["admin", "staff"]} />}>
@@ -45,10 +51,6 @@ export default function App() {
                     <Route path="*" element={<NotFound />} />
                 </Route>
             </Route>
-
-            <Route path="coaching" element={<Coaching />} />
-            <Route path="coaching/programs/:id" element={<ProgramDetail />} />
-            <Route path="schedule" element={<Schedule />} />
         </Routes>
     );
 }

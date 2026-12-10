@@ -33,7 +33,7 @@ Prasyarat: Node 20.19+ atau 22.12+, dan backend sudah berjalan (lihat README bac
 ```bash
 cd frontend
 npm install
-cp .env.example .env     # sesuaikan VITE_API_URL
+cp .env.example .env
 npm run dev
 ```
 
