@@ -84,25 +84,17 @@ export default function Schedule() {
 
     return (
         <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <h1 className="text-xl font-semibold text-gray-900">
-                    Jadwal Sesi PT
-                </h1>
-                <PageHeader
-                    title="Jadwal Sesi PT"
-                    subtitle="Jadwal mingguan sesi personal training.">
-                    {canWrite && (
-                        <button
-                            onClick={() =>
-                                setForm({ open: true, session: null })
-                            }
-                            className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-                            + Jadwalkan Sesi
-                        </button>
-                    )}
-                </PageHeader>
-            </div>
-
+            <PageHeader
+                title="Jadwal Sesi PT"
+                subtitle="Jadwal mingguan sesi personal training.">
+                {canWrite && (
+                    <button
+                        onClick={() => setForm({ open: true, session: null })}
+                        className="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                        + Jadwalkan Sesi
+                    </button>
+                )}
+            </PageHeader>
             <div className="flex flex-wrap items-center gap-2">
                 <button
                     onClick={() => setWeekStart(addDays(weekStart, -7))}

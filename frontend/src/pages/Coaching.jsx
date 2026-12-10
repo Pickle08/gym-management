@@ -134,18 +134,17 @@ function RequestsTab() {
                     </table>
                 </div>
 
-                {list.loading && !list.data && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Memuat...
-                    </div>
-                )}
-                {!list.loading && !list.error && items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        {status === "pending"
-                            ? "Tidak ada pengajuan yang menunggu."
-                            : "Belum ada pengajuan."}
-                    </div>
-                )}
+                <ListState
+                    loading={list.loading && !list.data}
+                    empty={!list.loading && !list.error && items.length === 0}
+                    icon={Target}
+                    title={
+                        status === "pending"
+                            ? "Tidak ada pengajuan yang menunggu"
+                            : "Belum ada pengajuan"
+                    }
+                    cols={4}
+                />
 
                 <Pagination meta={list.data?.meta ?? null} onPage={setPage} />
             </div>
@@ -271,18 +270,6 @@ function ProgramsTab() {
                 <ListState
                     loading={list.loading && !list.data}
                     empty={!list.loading && !list.error && items.length === 0}
-                    icon={Target}
-                    title={
-                        status === "pending"
-                            ? "Tidak ada pengajuan yang menunggu"
-                            : "Belum ada pengajuan"
-                    }
-                    cols={4}
-                />
-
-                <ListState
-                    loading={list.loading && !list.data}
-                    empty={!list.loading && !list.error && items.length === 0}
                     icon={Dumbbell}
                     title={
                         currentOnly
@@ -291,19 +278,6 @@ function ProgramsTab() {
                     }
                     cols={5}
                 />
-
-                {list.loading && !list.data && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Memuat...
-                    </div>
-                )}
-                {!list.loading && !list.error && items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        {currentOnly
-                            ? "Belum ada program yang berjalan."
-                            : "Belum ada program."}
-                    </div>
-                )}
 
                 <Pagination meta={list.data?.meta ?? null} onPage={setPage} />
             </div>

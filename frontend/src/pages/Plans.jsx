@@ -161,17 +161,6 @@ export default function Plans() {
                     cols={5}>
                     Tambahkan plan pertama lewat tombol di kanan atas.
                 </ListState>
-
-                {plans.loading && !plans.data && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Memuat...
-                    </div>
-                )}
-                {!plans.loading && !plans.error && items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Belum ada plan.
-                    </div>
-                )}
             </div>
 
             <p className="text-xs text-gray-500">

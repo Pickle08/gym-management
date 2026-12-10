@@ -131,20 +131,6 @@ export default function Attendance() {
                     cols={5}
                 />
 
-                {att.loading && !att.data && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        Memuat...
-                    </div>
-                )}
-
-                {!att.loading && !att.error && items.length === 0 && (
-                    <div className="px-4 py-10 text-center text-sm text-gray-500">
-                        {hasFilter
-                            ? "Tidak ada check-in pada filter ini."
-                            : "Belum ada check-in hari ini."}
-                    </div>
-                )}
-
                 <Pagination meta={meta} onPage={setPage} />
             </div>
         </div>
